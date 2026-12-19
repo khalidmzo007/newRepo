@@ -1,6 +1,5 @@
 # RideShare – Carpooling Web Platform
 
-CSSE4103 Full Stack Web Development project (Fall 2026).
 Drivers share the empty seats on trips they are already making; passengers search, book and pay for those seats.
 
 - `server/` – Node.js + Express 5 REST API, MongoDB with Mongoose, bcrypt
@@ -36,11 +35,25 @@ New passwords must be 8-64 characters with an uppercase letter, a lowercase lett
 
 ## Run with Docker
 
+Needs `server/.env` (copy `server/.env.example` and put your MongoDB Atlas URL in `MONGO_URL`), then:
+
 ```
-docker compose up --build
+docker compose up -d --build
 ```
 
-Opens on http://localhost:3000. Compose starts MongoDB and the app. The app container builds the React client and serves it from Express, and fills the empty database with the sample data on first start.
+Opens on http://localhost:4000. Compose starts two containers:
+
+- `rideshare-client` – builds the React app with Node, then nginx serves it (port 4000 → 80)
+- `rideshare-server` – the Express API on port 3000, using the database in `server/.env`
+
+`docker compose ps` shows them, `docker compose logs server` shows the server output, `docker compose down` stops them.
+
+## Deployment (Render)
+
+Two Docker web services from this repo:
+
+- server – root directory `server`, env vars `MONGO_URL` and `TZ=Asia/Muscat`
+- client – root directory `client`, env vars `VITE_API_URL` (the server's Render URL) and `PORT=80`
 
 ## Collections
 
