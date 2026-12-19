@@ -18,6 +18,10 @@ const paymentText = (b) => {
     return b.status == "cancelled" ? "Cash · Nothing to pay" : "Cash · Pay driver"
 }
 
+// name of the person who booked, their email if the name is missing
+const passengerName = (ride, b) =>
+    ride.passengerData?.find((p) => p.email == b.passengerEmail)?.userName || b.passengerEmail
+
 
 export default function MyTrips() {
     const location = useLocation()
@@ -153,6 +157,25 @@ export default function MyTrips() {
                                             <div className="small">{booked} of {ride.seatsTotal} seats booked</div>
                                             <div className="small text-muted">{formatMoney(ride.pricePerSeat)} per seat · {passengers.length} passenger booking(s)</div>
                                             {ride.status != "cancelled" && <div className="small fw-bold">{new Date(ride.departureTime) > now ? "Expected earnings" : "Earned"}: {formatMoney(earnings)}</div>}
+                                            {
+                                                passengers.length > 0 &&
+                                                <div className="d-grid gap-2 mt-2" data-testid="passengerList">
+                                                    <div className="field-label mb-0">Passengers</div>
+                                                    {
+                                                        passengers.map((b) => (
+                                                            <div className="d-flex align-items-center gap-2" key={b._id}>
+                                                                <span className="avatar">{initials(passengerName(ride, b))}</span>
+                                                                <div>
+                                                                    <div className="fw-bold">{passengerName(ride, b)}</div>
+                                                                    <div className="small text-muted">
+                                                                        {b.seats} seat(s) · {b.paymentMethod == "card" ? "Paid by card" : "Pays cash"} · {formatMoney(b.totalPrice)}
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        ))
+                                                    }
+                                                </div>
+                                            }
                                         </div>
                                         <div className="text-end d-grid gap-2 justify-items-end">
                                             <span className={"tag " + (ride.status == "open" ? "tag-green" : ride.status == "full" ? "tag-accent" : "tag-grey")}>

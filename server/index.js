@@ -450,6 +450,16 @@ RideShareApp.get("/driverRides/:email", async (req, res) => {
                     as: "bookingData"
                 }
             },
+            // names of the people who booked (only name + email, no password)
+            {
+                $lookup: {
+                    from: "UsersTbl",
+                    localField: "bookingData.passengerEmail",
+                    foreignField: "email",
+                    pipeline: [{ $project: { _id: 0, email: 1, userName: 1 } }],
+                    as: "passengerData"
+                }
+            },
             ...rideLookups,
             { $sort: { departureTime: -1 } }
         ])
