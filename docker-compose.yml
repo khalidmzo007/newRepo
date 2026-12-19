@@ -1,0 +1,20 @@
+services:
+  server:
+    build: ./server
+    container_name: rideshare-server
+    restart: unless-stopped
+    env_file:
+      - ./server/.env
+    environment:
+      TZ: Asia/Muscat
+    ports:
+      - "3000:3000"
+
+  client:
+    build: ./client
+    container_name: rideshare-client
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "4000:80"
