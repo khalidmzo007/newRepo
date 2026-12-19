@@ -6,7 +6,7 @@ export default function About() {
                 <div className="eyebrow">About</div>
                 <h1 className="page-title">About the developers</h1>
                 <p className="lead">
-                    RideShare is a carpooling web app built for CSSE4103 Full Stack Web Development.
+                    RideShare is a carpooling web app.
                     Drivers share empty seats on trips they are already making; passengers find and book those seats.
                 </p>
 
@@ -62,7 +62,7 @@ export default function About() {
                         <div className="panel h-100">
                             <h5>References</h5>
                             <ul className="about-list small">
-                                <li>CSSE4103 lecture notes and lab examples, Fall 2026</li>
+                                <li>Course lecture notes and lab examples, Fall 2026</li>
                                 <li>React documentation: react.dev</li>
                                 <li>Redux Toolkit documentation: redux-toolkit.js.org</li>
                                 <li>Express documentation: expressjs.com</li>
