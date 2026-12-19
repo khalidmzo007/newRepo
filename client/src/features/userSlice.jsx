@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import apiUrl from "./apiUrl.jsx";
+import { loadUser } from "../utils/savedUser.jsx";
 
 export const loginThunk = createAsyncThunk("userSlice/loginThunk", async (userData, { rejectWithValue }) => {
     try {
@@ -24,7 +25,7 @@ export const registerThunk = createAsyncThunk("userSlice/registerThunk", async (
 })
 
 const initialState = {
-    currentUser: null, // { email, userName, isDriver } after login
+    currentUser: loadUser(), // { email, userName, isDriver } after login (saved one after a refresh)
     message: null, // message back from the server
     isLoading: false,
     isError: false,
