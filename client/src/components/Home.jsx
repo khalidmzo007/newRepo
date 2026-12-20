@@ -27,8 +27,7 @@ export default function Home() {
                     <div>
                         <div className="eyebrow">Carpooling in Oman</div>
                         <h1>Same road.<br /><span>Shared cost.</span></h1>
-                        <p className="hero-lead">Find drivers going your way, or fill the empty seats in your car.</p>
-
+                        <p className="hero-lead">Find drivers going your way, or share the empty seats in your car and save money.</p>
                         <form className="route-search" onSubmit={handleSearch}>
                             <div className="route">
                                 <div className="route-stop">
